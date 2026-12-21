@@ -1,8 +1,9 @@
 # ADR 0001 — Stack statique, arborescence, manifeste d'articles et i18n
 
-- **Statut** : proposé
-- **Date** : 2026-12-21
-- **Auteur** : Hugo (architecte), à valider par le DP
+- **Statut** : accepté
+- **Date de décision** : 2026-12-21
+- **Décideur** : DP
+- **Auteur** : Hugo (architecte)
 - **Lot** : L1 « Initialisation du blog STT »
 - **Références** : `docs/ux/parcours.md` (parcours et liste de contrôle a11y)
 
@@ -11,7 +12,7 @@
 Le blog du jeu STT est un site **statique bilingue FR/EN** :
 
 - écrit en HTML, CSS et JS vanilla, **sans étape de build** (ni bundler, ni générateur, ni Node requis) ;
-- ouvert **directement dans un navigateur, y compris en `file://`**, puis hébergé sur un service statique (GitHub Pages probable, donc servi sous un sous-chemin `/blog-stt/` et **sans en-têtes HTTP configurables**) ;
+- ouvert **directement dans un navigateur, y compris en `file://`**, puis hébergé sur **GitHub Pages, publié depuis la racine de la branche `main`** (décision confirmée par le DP, voir §9), donc servi sous un sous-chemin `/blog-stt/` et **sans en-têtes HTTP configurables** ;
 - doté d'un accueil qui liste les articles de la langue active, d'une page par article (`articles/<slug>.html`), d'un sélecteur de thème (clair / sombre / auto, persistant, **sans flash**) et d'un sélecteur de langue (FR / EN : `localStorage`, puis `navigator.language`, repli `fr`).
 
 Le mode `file://` impose plusieurs contraintes, qui orientent toute la décision :
@@ -178,6 +179,13 @@ Ajouter aussi `<meta name="color-scheme" content="light dark">` dans chaque page
 6. **Liens externes** : `rel="noopener noreferrer"` sur tout lien vers un autre domaine, qu'il ouvre ou non un nouvel onglet. L'ouverture dans un nouvel onglet (`target="_blank"`) est une décision UX, et n'est pas recommandée par défaut.
 7. **Aucune ressource tierce** (CDN, polices, analytics) : la CSP `'self'` l'interdit de toute façon.
 8. **Aucun secret** dans le dépôt : le site n'en a pas besoin.
+
+### 9. Hébergement
+
+- **Décision confirmée par le DP le 2026-12-21** : le site est hébergé sur **GitHub Pages**, publié depuis la **racine (`/`) de la branche `main`**, sans GitHub Actions ni étape de build.
+- Le site est donc servi sous le sous-chemin `/blog-stt/`, ce qui justifie les **chemins relatifs uniquement** (§2).
+- Le fichier **`.nojekyll`** à la racine désactive le traitement Jekyll de GitHub Pages, qui ignorerait sinon les fichiers et dossiers commençant par `_` et appliquerait un rendu non voulu.
+- GitHub Pages ne permet pas de configurer d'en-têtes HTTP, d'où la CSP par balise `<meta>` (§8, règle 5).
 
 ### Séquence de chargement d'une page
 
