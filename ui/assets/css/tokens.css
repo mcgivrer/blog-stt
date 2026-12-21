@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Blog STT — design tokens (custom properties)
+   Source : DA « lanceur » / charte McGivrer (voir ui/charte.md).
+   Aucune dépendance, aucun build. À charger avant toute autre feuille.
+
+   Sélection du thème (sur <html>) :
+     data-theme="dark"   -> thème sombre (fidèle à la DA)
+     data-theme="light"  -> thème clair (dérivé)
+     sans data-theme     -> suit prefers-color-scheme (sombre par défaut)
+     (data-theme="auto" est traité comme l'absence d'attribut)
+
+   Règle : les composants n'utilisent QUE les jetons sémantiques
+   (--color-*), jamais les jetons de palette (--palette-*).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Jetons communs (indépendants du thème)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette brute — sombre (DA d'origine) */
+  --palette-navy-950: #0b1220;
+  --palette-navy-900: #0e1729;
+  --palette-navy-850: #0f1a30;
+  --palette-navy-700: #25375c;
+  --palette-slate-500: #5d6f92;
+  --palette-slate-400: #7d8fb3; /* ajout : texte secondaire lisible (≥ 4.5:1) */
+  --palette-slate-300: #8ea0c4;
+  --palette-snow-100: #e8edf5;
+  --palette-amber-400: #ffb454;
+  --palette-amber-600: #a97a3d;
+  --palette-cyan-300: #5eead4;
+
+  /* Palette brute — clair (dérivée) */
+  --palette-paper-50: #f6f7fb;
+  --palette-paper-100: #eef1f7;
+  --palette-white: #ffffff;
+  --palette-paper-300: #d8dee9;
+  --palette-ink-500: #6b7690;
+  --palette-ink-550: #5f6b85; /* ajout : texte secondaire lisible (≥ 4.5:1) */
+  --palette-ink-600: #46536b;
+  --palette-ink-900: #121826;
+  --palette-amber-900: #92400e;
+  --palette-cyan-800: #0f766e;
+
+  /* Typographie */
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --font-size-xs: 0.75rem;   /* 12px — légendes, ticker */
+  --font-size-sm: 0.875rem;  /* 14px — méta, eyebrow, boutons */
+  --font-size-md: 1rem;      /* 16px — interface */
+  --font-size-body: 1.0625rem; /* 17px — texte de lecture */
+  --font-size-lg: 1.25rem;   /* 20px — h3 */
+  --font-size-xl: 1.625rem;  /* 26px — h2 */
+  --font-size-2xl: clamp(1.875rem, 1.2rem + 3vw, 2.75rem); /* 30–44px — h1 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  --line-height-tight: 1.2;
+  --line-height-ui: 1.5;
+  --line-height-body: 1.75;
+
+  --letter-spacing-eyebrow: 0.12em;
+  --letter-spacing-title: -0.01em;
+
+  /* Espacements — échelle de la DA (8 · 14 · 20 · 28 · 40 · 56) */
+  --space-1: 0.25rem;  /*  4px — micro-ajustements */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.875rem; /* 14px */
+  --space-4: 1.25rem;  /* 20px */
+  --space-5: 1.75rem;  /* 28px */
+  --space-6: 2.5rem;   /* 40px */
+  --space-7: 3.5rem;   /* 56px */
+
+  /* Mise en page */
+  --layout-max-width: 72rem;      /* conteneur général */
+  --layout-reading-width: 42rem;  /* colonne de lecture (~70 caractères) */
+  --layout-gutter: var(--space-4);
+  --breakpoint-compact: 680px;    /* rappel : non utilisable dans @media */
+  --tap-target-min: 44px;
+
+  /* Formes : la DA est anguleuse, aucun arrondi */
+  --radius-none: 0;
+  --radius: var(--radius-none);
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --corner-bracket-size: 14px;    /* coins en équerre du header/cartes */
+
+  /* Focus */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* Mouvement (transform/opacity uniquement) */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Empilement */
+  --z-overlay: 10;  /* calque CRT décoratif, pointer-events: none */
+  --z-header: 20;
+}
+
+/* --------------------------------------------------------------------------
+   2. Thème sombre — défaut, fidèle à la DA
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: var(--palette-navy-950);
+  --color-bg-alt: var(--palette-navy-900);       /* trame, bandes, code */
+  --color-surface: var(--palette-navy-850);      /* cartes, panneaux */
+
+  --color-text: var(--palette-snow-100);         /* titres, texte fort */
+  --color-text-body: var(--palette-slate-300);   /* paragraphes */
+  --color-text-subtle: var(--palette-slate-400); /* dates, méta */
+
+  --color-accent: var(--palette-amber-400);      /* marque, CTA, eyebrow */
+  --color-accent-text: var(--palette-amber-400); /* accent utilisé en texte */
+  --color-accent-dim: var(--palette-amber-600);  /* numéros de section */
+  --color-on-accent: var(--palette-navy-950);    /* texte sur fond ambre */
+
+  --color-data: var(--palette-cyan-300);         /* liens, tags, données */
+  --color-link: var(--palette-cyan-300);
+  --color-link-hover: var(--palette-amber-400);
+  --color-tag-bg: transparent;
+  --color-tag-text: var(--palette-cyan-300);
+  --color-tag-border: var(--palette-cyan-300);
+
+  --color-border: var(--palette-navy-700);       /* décoratif uniquement */
+  --color-border-strong: var(--palette-slate-500); /* contour de composant */
+
+  --color-button-bg: var(--palette-amber-400);
+  --color-button-text: var(--palette-navy-950);
+  --color-button-border: var(--palette-amber-400);
+  --color-button-ghost-text: var(--palette-amber-400);
+  --color-button-ghost-border: var(--palette-amber-400);
+
+  --color-focus: var(--palette-amber-400);
+
+  /* Effets */
+  --shadow-panel: none;
+  --glow-accent: 0 0 12px rgb(255 180 84 / 0.35);
+  --glow-data: 0 0 10px rgb(94 234 212 / 0.3);
+  --text-glow: 0 0 8px rgb(255 180 84 / 0.4);
+  --bg-grid: linear-gradient(rgb(37 55 92 / 0.35) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgb(37 55 92 / 0.35) 1px, transparent 1px) 0 0 / 28px 100%;
+  --crt-scanlines: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / 0) 2px,
+    rgb(0 0 0 / 0.18) 3px
+  );
+  --crt-opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   3. Thème clair — dérivé (mêmes rôles, luminosité inversée)
+   Bloc dupliqué volontairement : un @media ne peut pas partager une règle
+   avec un sélecteur d'attribut. Garder les deux blocs synchronisés.
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: var(--palette-paper-50);
+  --color-bg-alt: var(--palette-paper-100);
+  --color-surface: var(--palette-white);
+
+  --color-text: var(--palette-ink-900);
+  --color-text-body: var(--palette-ink-600);
+  --color-text-subtle: var(--palette-ink-550);
+
+  --color-accent: var(--palette-amber-400);       /* remplissages seulement */
+  --color-accent-text: var(--palette-amber-900);  /* accent en texte */
+  --color-accent-dim: var(--palette-amber-900);   /* numéros de section */
+  --color-on-accent: var(--palette-ink-900);
+
+  --color-data: var(--palette-cyan-800);
+  --color-link: var(--palette-cyan-800);
+  --color-link-hover: var(--palette-amber-900);
+  --color-tag-bg: var(--palette-cyan-300);
+  --color-tag-text: var(--palette-ink-900);
+  --color-tag-border: var(--palette-cyan-800);
+
+  --color-border: var(--palette-paper-300);
+  --color-border-strong: var(--palette-ink-500);
+
+  --color-button-bg: var(--palette-amber-400);
+  --color-button-text: var(--palette-ink-900);
+  --color-button-border: var(--palette-amber-900);
+  --color-button-ghost-text: var(--palette-amber-900);
+  --color-button-ghost-border: var(--palette-amber-900);
+
+  --color-focus: var(--palette-amber-900);
+
+  --shadow-panel: 0 1px 2px rgb(18 24 38 / 0.06), 0 4px 12px rgb(18 24 38 / 0.06);
+  --glow-accent: none;
+  --glow-data: none;
+  --text-glow: none;
+  --bg-grid: linear-gradient(rgb(216 222 233 / 0.6) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgb(216 222 233 / 0.6) 1px, transparent 1px) 0 0 / 28px 100%;
+  --crt-scanlines: none;
+  --crt-opacity: 0;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    color-scheme: light;
+
+    --color-bg: var(--palette-paper-50);
+    --color-bg-alt: var(--palette-paper-100);
+    --color-surface: var(--palette-white);
+
+    --color-text: var(--palette-ink-900);
+    --color-text-body: var(--palette-ink-600);
+    --color-text-subtle: var(--palette-ink-550);
+
+    --color-accent: var(--palette-amber-400);
+    --color-accent-text: var(--palette-amber-900);
+    --color-accent-dim: var(--palette-amber-900);
+    --color-on-accent: var(--palette-ink-900);
+
+    --color-data: var(--palette-cyan-800);
+    --color-link: var(--palette-cyan-800);
+    --color-link-hover: var(--palette-amber-900);
+    --color-tag-bg: var(--palette-cyan-300);
+    --color-tag-text: var(--palette-ink-900);
+    --color-tag-border: var(--palette-cyan-800);
+
+    --color-border: var(--palette-paper-300);
+    --color-border-strong: var(--palette-ink-500);
+
+    --color-button-bg: var(--palette-amber-400);
+    --color-button-text: var(--palette-ink-900);
+    --color-button-border: var(--palette-amber-900);
+    --color-button-ghost-text: var(--palette-amber-900);
+    --color-button-ghost-border: var(--palette-amber-900);
+
+    --color-focus: var(--palette-amber-900);
+
+    --shadow-panel: 0 1px 2px rgb(18 24 38 / 0.06), 0 4px 12px rgb(18 24 38 / 0.06);
+    --glow-accent: none;
+    --glow-data: none;
+    --text-glow: none;
+    --bg-grid: linear-gradient(rgb(216 222 233 / 0.6) 1px, transparent 1px) 0 0 / 100% 28px,
+      linear-gradient(90deg, rgb(216 222 233 / 0.6) 1px, transparent 1px) 0 0 / 28px 100%;
+    --crt-scanlines: none;
+    --crt-opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Préférences d'accessibilité
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --crt-opacity: 0;
+    --text-glow: none;
+  }
+}
