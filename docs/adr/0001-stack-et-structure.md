@@ -48,7 +48,8 @@ Le mode `file://` impose plusieurs contraintes, qui orientent toute la décision
 │   └── stt-release.en.html
 ├── assets/
 │   ├── css/
-│   │   └── main.css            styles et variables des thèmes
+│   │   ├── tokens.css          variables des thèmes (couleurs, typographie, espacements) et cascade clair/sombre/auto
+│   │   └── main.css            styles, qui consomment les variables de tokens.css sans les redéfinir
 │   ├── js/
 │   │   ├── articles.js         manifeste des articles (données seules)
 │   │   ├── i18n.js             libellés d'interface FR/EN (données seules)
@@ -139,7 +140,7 @@ Au chargement d'une page article dont la langue diffère de la langue d'interfac
 
 - Stockage : `localStorage["stt.theme"]` vaut `light` ou `dark`. **L'absence de clé signifie Auto** : choisir Auto supprime la clé.
 - Application : attribut `data-theme="light|dark"` sur `<html>`. En Auto, pas d'attribut : le CSS suit `prefers-color-scheme`, ce qui gère **en direct** les changements système sans JS.
-- **Script inline anti-flash**, identique à l'octet près dans toutes les pages, placé dans le `<head>` juste après `<meta charset>` et la balise CSP, **avant** la feuille de style :
+- **Script inline anti-flash**, identique à l'octet près dans toutes les pages, placé dans le `<head>` juste après `<meta charset>` et la balise CSP, **avant** les feuilles de style :
 
 ```html
 <script>(function(){try{var t=localStorage.getItem("stt.theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();</script>
@@ -147,7 +148,15 @@ Au chargement d'une page article dont la langue diffère de la langue d'interfac
 
 Il est synchrone et s'exécute pendant l'analyse du `<head>`, avant la construction du `<body>` et donc avant tout rendu. Il ne fait que lire une valeur et la valider par liste blanche, puis poser un attribut. Le `try/catch` couvre le stockage indisponible (navigation privée, politique `file://`) : on reste alors en Auto.
 
-- CSS attendu, dont le détail revient à Inès :
+- **Variables et cascade des thèmes dans `assets/css/tokens.css`** : ce fichier dédié définit tous les jetons (couleurs, typographie, espacements) et la cascade clair / sombre / auto ci-dessous. `assets/css/main.css` consomme ces variables par `var(--…)` **sans jamais les redéfinir**.
+- **Chargement** : chaque page charge `tokens.css` puis `main.css` par deux balises `<link rel="stylesheet">`, dans cet ordre, après le script anti-flash. **Aucun `@import`** : on évite une requête sérielle, et tout problème de résolution en `file://`.
+
+```html
+<link rel="stylesheet" href="assets/css/tokens.css">  <!-- ../assets/css/tokens.css depuis articles/ -->
+<link rel="stylesheet" href="assets/css/main.css">    <!-- ../assets/css/main.css depuis articles/ -->
+```
+
+- Cascade attendue dans `tokens.css`, dont le détail revient à Inès :
 
 ```css
 :root { color-scheme: light; /* variables du thème clair */ }
@@ -197,7 +206,7 @@ sequenceDiagram
   participant A as app.js
   N->>H: analyse du head : CSP, puis script anti-flash
   H->>N: data-theme posé sur html (ou rien = Auto)
-  N->>N: chargement de main.css, analyse du body
+  N->>N: chargement de tokens.css puis main.css, analyse du body
   N->>D: exécution différée (defer, dans l'ordre)
   D->>N: window.STT.articles, window.STT.i18n
   N->>A: exécution différée
@@ -251,3 +260,8 @@ sequenceDiagram
 - Plus de 20 articles environ, besoin d'un flux RSS ou Atom, d'un plan du site ou de pages générées par étiquette : envisager un générateur statique (nouvel ADR).
 - Ajout d'une troisième langue : le format reste valable (une clé de plus dans `versions` et `i18n`), mais il faudra revoir le sélecteur et le bandeau.
 - Abandon de l'exigence `file://` : `articles.json` et les modules ES redeviennent possibles.
+
+## Historique
+
+- 2026-12-21 : ADR accepté par le DP.
+- 2026-12-21 : amendement (T10), sur décision du DP du 2026-12-21 : les variables de thème (couleurs, typographie, espacements) et la cascade clair / sombre / auto passent dans un fichier dédié `assets/css/tokens.css`, chargé par `<link rel="stylesheet">` avant `assets/css/main.css` dans chaque page, sans `@import`. `main.css` consomme ces variables sans les redéfinir. Sections modifiées : §2, §7 et séquence de chargement.
